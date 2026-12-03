@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sibelius — E-Commerce TechLab</title>
+  <link rel="icon" href="data:," />
+  <style>
+    :root {
+      --primario: #2c4c3b;
+      --primario-hover: #1f372a;
+      --fondo: #f6f5f2;
+      --tarjeta: #ffffff;
+      --borde: #e2dfd7;
+      --texto: #222222;
+      --secundario: #5c5c5c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: var(--fondo);
+      color: var(--texto);
+      margin: 0;
+      padding: 0;
+    }
+
+    nav {
+      background-color: var(--primario);
+      color: #fff;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .marca {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .marca span {
+      font-weight: 400;
+      font-size: 0.85rem;
+      opacity: 0.85;
+      margin-left: 0.4rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.5rem 0.95rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      transition: background 0.2s;
+    }
+
+    .nav-btn:hover,
+    .nav-btn.activo {
+      background: #fff;
+      color: var(--primario);
+      font-weight: 600;
+    }
+
+    .nav-btn.salir {
+      background: rgba(180, 35, 35, 0.85);
+      border-color: transparent;
+    }
+
+    .nav-btn.salir:hover {
+      background: #9b1c1c;
+      color: #fff;
+    }
+
+    main {
+      max-width: 1020px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    .seccion {
+      display: none;
+    }
+
+    .seccion.activa {
+      display: block;
+    }
+
+    .cabecera-seccion {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid #dcd7cd;
+      padding-bottom: 0.8rem;
+    }
+
+    .cabecera-seccion h2 {
+      margin: 0;
+    }
+
+    .controles {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    input, select, textarea, button {
+      padding: 0.6rem 0.9rem;
+      font-size: 0.95rem;
+      border-radius: 6px;
+      border: 1px solid #bbb;
+      font-family: inherit;
+    }
+
+    .btn {
+      background-color: var(--primario);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .btn:hover {
+      background-color: var(--primario-hover);
+    }
+
+    .btn-secundario {
+      background-color: #6b7280;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-peligro {
+      background-color: #b91c1c;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      padding: 0.35rem 0.65rem;
+      font-size: 0.85rem;
+    }
+
+    .alerta {
+      padding: 1rem;
+      border-radius: 6px;
+      margin-bottom: 1.5rem;
+      display: none;
+      font-weight: 500;
+    }
+
+    .alerta.error {
+      background-color: #fde8e8;
+      color: #9b1c1c;
+      border: 1px solid #f8b4b4;
+      display: block;
+    }
+
+    .alerta.exito {
+      background-color: #def7ec;
+      color: #03543f;
+      border: 1px solid #84e1bc;
+      display: block;
+    }
+
+    .alerta.info {
+      background-color: #e1effe;
+      color: #1e429f;
+      border: 1px solid #a4cafe;
+      display: block;
+    }
+
+    .grilla {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .card {
+      background: var(--tarjeta);
+      border: 1px solid var(--borde);
+      border-radius: 8px;
+      padding: 1.2rem;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-bottom: 0.8rem;
+      background: #eee;
+    }
+
+    .categoria {
+      display: inline-block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      background: #ece7dc;
+      color: #5c4d3c;
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      margin-bottom: 0.5rem;
+      width: fit-content;
+    }
+
+    .precio {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primario);
+      margin: 0.5rem 0;
+    }
+
+    .stock {
+      font-size: 0.85rem;
+      color: var(--secundario);
+      margin-bottom: 0.9rem;
+    }
+
+    .formulario-caja {
+      background: var(--tarjeta);
+      border: 1px solid var(--borde);
+      border-radius: 8px;
+      padding: 1.5rem;
+      max-width: 560px;
+    }
+
+    .campo {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 1rem;
+    }
+
+    .campo label {
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      font-size: 0.9rem;
+    }
+
+    /* Tablas (Carrito y Pedidos) */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--tarjeta);
+      border: 1px solid var(--borde);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 1.2rem;
+    }
+
+    th, td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--borde);
+    }
+
+    th {
+      background: #ece7dc;
+      font-size: 0.9rem;
+    }
+
+    .resumen-carrito {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--tarjeta);
+      border: 1px solid var(--borde);
+      padding: 1rem 1.2rem;
+      border-radius: 8px;
+    }
+
+    .pedido-card {
+      background: var(--tarjeta);
+      border: 1px solid var(--borde);
+      border-radius: 8px;
+      padding: 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .pedido-header {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--borde);
+      padding-bottom: 0.6rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .badge-estado {
+      background: #fef3c7;
+      color: #92400e;
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .pantalla-salir {
+      text-align: center;
+      background: var(--tarjeta);
+      border: 1px solid var(--borde);
+      border-radius: 8px;
+      padding: 3rem 1.5rem;
+      max-width: 500px;
+      margin: 3rem auto;
+    }
+  </style>
+</head>
+<body>
+
+  <nav id="barraNav">
+    <div class="marca">Sibelius <span>| Usuario #5</span></div>
+    <div class="nav-links">
+      <button class="nav-btn activo" data-vista="vistaProductos">Productos</button>
+      <button class="nav-btn" data-vista="vistaAgregar">Agregar Producto</button>
+      <button class="nav-btn" data-vista="vistaCarrito">Carrito (<span id="contadorCarrito">0</span>)</button>
+      <button class="nav-btn" data-vista="vistaPedidos">Pedidos</button>
+      <button class="nav-btn salir" id="btnSalir">Salir</button>
+    </div>
+  </nav>
+
+  <main>
+    <div id="mensajeEstado" class="alerta"></div>
+
+    <section id="vistaProductos" class="seccion activa">
+      <div class="cabecera-seccion">
+        <h2>Catálogo de Productos</h2>
+        <div class="controles">
+          <input type="number" id="inputBuscarId" placeholder="Buscar ID (ej: 9999)" />
+          <button class="btn" id="btnBuscarId">Buscar ID</button>
+          <button class="btn" id="btnRefrescar">Refrescar</button>
+        </div>
+      </div>
+      <div id="grillaProductos" class="grilla"></div>
+    </section>
+
+    <section id="vistaAgregar" class="seccion">
+      <div class="cabecera-seccion">
+        <h2>Agregar Nuevo Producto</h2>
+      </div>
+      <form id="formProducto" class="formulario-caja">
+        <div class="campo">
+          <label for="nombre">Nombre del producto</label>
+          <input type="text" id="nombre" required placeholder="Ej: Té Verde Matcha Ceremonial" />
+        </div>
+        <div class="campo">
+          <label for="descripcion">Descripción</label>
+          <textarea id="descripcion" rows="2" required placeholder="Ej: Lata 100g cosecha de primavera"></textarea>
+        </div>
+        <div class="campo">
+          <label for="precio">Precio ($)</label>
+          <input type="number" id="precio" step="0.01" min="1" required placeholder="Ej: 15900" />
+        </div>
+        <div class="campo">
+          <label for="categoria">Categoría</label>
+          <select id="categoria" required>
+            <option value="Infusiones">Infusiones</option>
+            <option value="Cafés Especiales">Cafés Especiales</option>
+            <option value="Almacén Gourmet">Almacén Gourmet</option>
+            <option value="Dulces">Dulces</option>
+            <option value="Accesorios">Accesorios</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="imagenUrl">URL de Imagen (opcional)</label>
+          <input type="url" id="imagenUrl" placeholder="https://ejemplo.com/foto.jpg" />
+        </div>
+        <div class="campo">
+          <label for="stock">Cantidad en Stock</label>
+          <input type="number" id="stock" min="0" required placeholder="Ej: 20" />
+        </div>
+        <button type="submit" class="btn">Guardar Producto</button>
+      </form>
+    </section>
+
+    <section id="vistaCarrito" class="seccion">
+      <div class="cabecera-seccion">
+        <h2>Carrito de Compras</h2>
+        <button class="btn-secundario" id="btnVaciarCarrito">Vaciar carrito</button>
+      </div>
+      <div id="contenidoCarrito"></div>
+    </section>
+
+    <section id="vistaPedidos" class="seccion">
+      <div class="cabecera-seccion">
+        <h2>Historial de Pedidos (Usuario #5)</h2>
+        <button class="btn" id="btnRefrescarPedidos">Actualizar historial</button>
+      </div>
+      <div id="listaPedidos"></div>
+    </section>
+
+    <section id="vistaSalir" class="seccion">
+      <div class="pantalla-salir">
+        <h2>Sesión finalizada</h2>
+        <p>Cerraste tu sesión en el e-commerce de Sibelius correctamente.</p>
+        <button class="btn" id="btnVolverEntrar">Volver a ingresar</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const API_BASE = "http://localhost:9090/api";
+    const USUARIO_ID = 5;
+
+    let productosCache = [];
+    let carrito = [];
+
+    const mensajeEl = document.getElementById("mensajeEstado");
+
+    function mostrarMensaje(texto, tipo = "info") {
+      mensajeEl.textContent = texto;
+      mensajeEl.className = `alerta ${tipo}`;
+    }
+
+    function limpiarMensaje() {
+      mensajeEl.textContent = "";
+      mensajeEl.className = "alerta";
+    }
+
+    function cambiarVista(idVista) {
+      limpiarMensaje();
+      document.querySelectorAll(".seccion").forEach(sec => sec.classList.remove("activa"));
+      document.getElementById(idVista).classList.add("activa");
+
+      document.querySelectorAll(".nav-btn[data-vista]").forEach(btn => {
+        btn.classList.toggle("activo", btn.dataset.vista === idVista);
+      });
+
+      if (idVista === "vistaProductos") cargarProductos();
+      if (idVista === "vistaCarrito") renderizarCarrito();
+      if (idVista === "vistaPedidos") cargarPedidos();
+    }
+
+    // Navegación
+    document.querySelectorAll(".nav-btn[data-vista]").forEach(btn => {
+      btn.addEventListener("click", () => cambiarVista(btn.dataset.vista));
+    });
+
+    async function cargarProductos() {
+      const grilla = document.getElementById("grillaProductos");
+      try {
+        const res = await fetch(`${API_BASE}/productos`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+        productosCache = await res.json();
+        renderizarProductos(productosCache);
+      } catch (err) {
+        grilla.innerHTML = "";
+        mostrarMensaje("Error de servidor: no se pudo cargar el catálogo.", "error");
+        console.error(err);
+      }
+    }
+
+    function renderizarProductos(lista) {
+      const grilla = document.getElementById("grillaProductos");
+      grilla.innerHTML = "";
+
+      if (!lista || lista.length === 0) {
+        mostrarMensaje("No hay productos disponibles.", "info");
+        return;
+      }
+
+      lista.forEach(prod => {
+        const card = document.createElement("article");
+        card.className = "card";
+        const imgHtml = prod.imagenUrl
+          ? `<img src="${prod.imagenUrl}" alt="${prod.nombre}" onerror="this.style.display='none'" />`
+          : "";
+
+        card.innerHTML = `
+          <div>
+            ${imgHtml}
+            <span class="categoria">${prod.categoria || "General"}</span>
+            <h3>#${prod.id} - ${prod.nombre}</h3>
+            <p>${prod.descripcion || "Sin descripción."}</p>
+          </div>
+          <div>
+            <div class="precio">$${Number(prod.precio).toLocaleString("es-AR")}</div>
+            <div class="stock">Stock disponible: <strong>${prod.stock}</strong> unidades</div>
+            <button class="btn" style="width: 100%;" onclick="agregarAlCarrito(${prod.id})">
+              Agregar al carrito
+            </button>
+          </div>
+        `;
+        grilla.appendChild(card);
+      });
+    }
+
+    async function buscarProductoPorId() {
+      const id = document.getElementById("inputBuscarId").value.trim();
+      if (!id) {
+        cargarProductos();
+        return;
+      }
+
+      limpiarMensaje();
+      const grilla = document.getElementById("grillaProductos");
+
+      try {
+        const res = await fetch(`${API_BASE}/productos/${id}`);
+        if (res.status === 404) {
+          const data = await res.json();
+          grilla.innerHTML = "";
+          mostrarMensaje(data.mensaje || "Producto no encontrado", "error");
+          return;
+        }
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+        const prod = await res.json();
+        renderizarProductos([prod]);
+      } catch (err) {
+        grilla.innerHTML = "";
+        mostrarMensaje("Error de servidor al buscar el producto.", "error");
+      }
+    }
+
+    document.getElementById("btnRefrescar").addEventListener("click", () => {
+      limpiarMensaje();
+      document.getElementById("inputBuscarId").value = "";
+      cargarProductos();
+    });
+    document.getElementById("btnBuscarId").addEventListener("click", buscarProductoPorId);
+
+    document.getElementById("formProducto").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      limpiarMensaje();
+
+      const nuevoProducto = {
+        nombre: document.getElementById("nombre").value.trim(),
+        descripcion: document.getElementById("descripcion").value.trim(),
+        precio: parseFloat(document.getElementById("precio").value),
+        categoria: document.getElementById("categoria").value,
+        imagenUrl: document.getElementById("imagenUrl").value.trim(),
+        stock: parseInt(document.getElementById("stock").value, 10)
+      };
+
+      try {
+        const res = await fetch(`${API_BASE}/productos`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(nuevoProducto)
+        });
+
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+        e.target.reset();
+        cambiarVista("vistaProductos");
+        mostrarMensaje("Producto guardado correctamente en la base de datos.", "exito");
+      } catch (err) {
+        mostrarMensaje("Error al guardar el producto. Verificá los datos y el servidor.", "error");
+        console.error(err);
+      }
+    });
+
+    function actualizarContadorCarrito() {
+      const totalItems = carrito.reduce((acc, item) => acc + item.cantidad, 0);
+      document.getElementById("contadorCarrito").textContent = totalItems;
+    }
+
+    function agregarAlCarrito(productoId) {
+      const producto = productosCache.find(p => p.id === productoId);
+      if (!producto) return;
+
+      const existente = carrito.find(item => item.productoId === productoId);
+      if (existente) {
+        existente.cantidad += 1;
+      } else {
+        carrito.push({
+          productoId: producto.id,
+          nombre: producto.nombre,
+          precio: producto.precio,
+          cantidad: 1
+        });
+      }
+
+      actualizarContadorCarrito();
+      mostrarMensaje(`Se agregó "${producto.nombre}" al carrito.`, "exito");
+    }
+
+    function cambiarCantidadCarrito(productoId, nuevaCantidad) {
+      const cant = parseInt(nuevaCantidad, 10);
+      const item = carrito.find(i => i.productoId === productoId);
+      if (!item) return;
+
+      if (isNaN(cant) || cant <= 0) {
+        carrito = carrito.filter(i => i.productoId !== productoId);
+      } else {
+        item.cantidad = cant;
+      }
+      actualizarContadorCarrito();
+      renderizarCarrito();
+    }
+
+    function eliminarDelCarrito(productoId) {
+      carrito = carrito.filter(i => i.productoId !== productoId);
+      actualizarContadorCarrito();
+      renderizarCarrito();
+    }
+
+    function renderizarCarrito() {
+      const contenedor = document.getElementById("contenidoCarrito");
+
+      if (carrito.length === 0) {
+        contenedor.innerHTML = "<p>Tu carrito está vacío. Agregá productos desde el catálogo.</p>";
+        return;
+      }
+
+      let total = 0;
+      const filas = carrito.map(item => {
+        const subtotal = item.precio * item.cantidad;
+        total += subtotal;
+        return `
+          <tr>
+            <td>#${item.productoId} - ${item.nombre}</td>
+            <td>$${Number(item.precio).toLocaleString("es-AR")}</td>
+            <td>
+              <input type="number" min="1" value="${item.cantidad}" style="width: 75px;"
+                onchange="cambiarCantidadCarrito(${item.productoId}, this.value)" />
+            </td>
+            <td>$${Number(subtotal).toLocaleString("es-AR")}</td>
+            <td>
+              <button class="btn-peligro" onclick="eliminarDelCarrito(${item.productoId})">Quitar</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      contenedor.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Producto</th>
+              <th>Precio Unit.</th>
+              <th>Cantidad</th>
+              <th>Subtotal</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody>${filas}</tbody>
+        </table>
+        <div class="resumen-carrito">
+          <div style="font-size: 1.2rem;">Total del pedido: <strong>$${Number(total).toLocaleString("es-AR")}</strong></div>
+          <button class="btn" onclick="realizarPedido()">Realizar pedido</button>
+        </div>
+      `;
+    }
+
+    async function realizarPedido() {
+      if (carrito.length === 0) return;
+      limpiarMensaje();
+
+      const payload = {
+        usuarioId: USUARIO_ID,
+        items: carrito.map(item => ({
+          productoId: item.productoId,
+          cantidad: item.cantidad
+        }))
+      };
+
+      try {
+        const res = await fetch(`${API_BASE}/pedidos`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          mostrarMensaje(data.mensaje || `Error HTTP ${res.status}: ${data.error || "No se pudo procesar el pedido."}`, "error");
+          return;
+        }
+
+        carrito = [];
+        actualizarContadorCarrito();
+        cambiarVista("vistaPedidos");
+        mostrarMensaje(`¡Pedido #${data.id} confirmado en estado "${data.estado}"! Stock actualizado.`, "exito");
+      } catch (err) {
+        mostrarMensaje("Error de servidor al confirmar el pedido.", "error");
+        console.error(err);
+      }
+    }
+
+    document.getElementById("btnVaciarCarrito").addEventListener("click", () => {
+      carrito = [];
+      actualizarContadorCarrito();
+      renderizarCarrito();
+      limpiarMensaje();
+    });
+
+    async function cargarPedidos() {
+      const listaEl = document.getElementById("listaPedidos");
+      try {
+        const res = await fetch(`${API_BASE}/usuarios/${USUARIO_ID}/pedidos`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+        const pedidos = await res.json();
+
+        if (!pedidos || pedidos.length === 0) {
+          listaEl.innerHTML = "<p>Todavía no realizaste ningún pedido.</p>";
+          return;
+        }
+
+        listaEl.innerHTML = pedidos.map(pedido => {
+          const fechaFormateada = new Date(pedido.fecha).toLocaleString("es-AR");
+          const detalleLineas = (pedido.lineas || []).map(l => `
+            <li>${l.cantidad}x <strong>${l.producto ? l.producto.nombre : "Producto"}</strong> — $${Number(l.subtotal).toLocaleString("es-AR")}</li>
+          `).join("");
+
+          return `
+            <article class="pedido-card">
+              <div class="pedido-header">
+                <div><strong>Pedido #${pedido.id}</strong> — ${fechaFormateada}</div>
+                <span class="badge-estado">${pedido.estado}</span>
+              </div>
+              <ul>${detalleLineas}</ul>
+              <div style="text-align: right; font-size: 1.1rem;">
+                Total abonado: <strong>$${Number(pedido.total).toLocaleString("es-AR")}</strong>
+              </div>
+            </article>
+          `;
+        }).join("");
+      } catch (err) {
+        listaEl.innerHTML = "";
+        mostrarMensaje("Error al cargar el historial de pedidos.", "error");
+        console.error(err);
+      }
+    }
+
+    document.getElementById("btnRefrescarPedidos").addEventListener("click", () => {
+      limpiarMensaje();
+      cargarPedidos();
+    });
+
+    // 5. SALIR
+    document.getElementById("btnSalir").addEventListener("click", () => {
+      carrito = [];
+      actualizarContadorCarrito();
+      document.getElementById("barraNav").style.display = "none";
+      cambiarVista("vistaSalir");
+    });
+
+    document.getElementById("btnVolverEntrar").addEventListener("click", () => {
+      document.getElementById("barraNav").style.display = "flex";
+      cambiarVista("vistaProductos");
+    });
+
+    cargarProductos();
+  </script>
+</body>
+</html>
